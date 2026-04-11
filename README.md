@@ -13,7 +13,7 @@ npm install --save-dev i18n-boost
 ## How it works
 
 1. **Mark** strings in your source code with `tt(key, defaultText)`
-2. **Run** `i18n-boost generate --translate`
+2. **Run** `npx i18n-boost generate --translate`
 3. **Get** locale JSON files written to your output directory
 
 ```typescript
@@ -780,11 +780,11 @@ Extracts keys and writes source locale only. Useful when setting up or in enviro
 
 ## CLI reference
 
-```
-i18n-boost --help
+```bash
+npx i18n-boost --help
 ```
 
-### `i18n-boost init`
+### `npx i18n-boost init`
 
 Interactive wizard. Creates `.i18nrc.json` in the current directory.
 
@@ -793,7 +793,7 @@ npx i18n-boost init
 npx i18n-boost init --cwd /path/to/project
 ```
 
-### `i18n-boost generate`
+### `npx i18n-boost generate`
 
 Extract `tt()` keys from source files, write locale JSON files.
 
@@ -812,7 +812,7 @@ npx i18n-boost generate --dry-run         # preview without writing files
 | `--transform` | Rewrite `tt()` calls to `t()` (or configured `functionName`) after generating |
 | `--cwd <dir>` | Working directory (default: `process.cwd()`) |
 
-### `i18n-boost scan`
+### `npx i18n-boost scan`
 
 List all `tt()` keys found in source files. No files written.
 
