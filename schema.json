@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "i18n-boost configuration",
+  "description": "Configuration schema for i18n-boost (.i18nrc.json)",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema reference"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["backend", "frontend"],
+      "description": "Project type. 'backend' projects only use sourceLocale; 'frontend' projects translate to targetLocales.",
+      "default": "frontend"
+    },
+    "sourceLocale": {
+      "type": "string",
+      "description": "Source locale code in BCP-47 format with region (default: en-US)",
+      "default": "en-US",
+      "enum": [
+        "en-US", "en-GB", "es-ES", "es-419", "pt-BR",
+        "fr-FR", "fr-CA", "de-DE", "it-IT", "nl-NL",
+        "zh-CN", "zh-TW", "ja-JP", "ko-KR", "ar-SA",
+        "hi-IN", "ru-RU", "tr-TR", "id-ID", "vi-VN",
+        "pl-PL", "sv-SE", "no-NO", "da-DK", "fi-FI",
+        "th-TH", "he-IL", "uk-UA", "cs-CZ", "el-GR"
+      ]
+    },
+    "targetLocales": {
+      "type": "array",
+      "description": "Target locale codes to translate to (BCP-47 with region)",
+      "default": [],
+      "items": {
+        "type": "string",
+        "enum": [
+          "en-US", "en-GB", "es-ES", "es-419", "pt-BR",
+          "fr-FR", "fr-CA", "de-DE", "it-IT", "nl-NL",
+          "zh-CN", "zh-TW", "ja-JP", "ko-KR", "ar-SA",
+          "hi-IN", "ru-RU", "tr-TR", "id-ID", "vi-VN",
+          "pl-PL", "sv-SE", "no-NO", "da-DK", "fi-FI",
+          "th-TH", "he-IL", "uk-UA", "cs-CZ", "el-GR"
+        ]
+      }
+    },
+    "include": {
+      "type": "array",
+      "description": "Glob patterns for source files to scan for tt() markers",
+      "default": ["src/**/*.{ts,tsx,js,jsx}"],
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "exclude": {
+      "type": "array",
+      "description": "Glob patterns to exclude from scanning (takes precedence over include)",
+      "default": ["**/*.spec.*", "**/*.test.*", "**/*.d.ts", "**/node_modules/**", "**/.git/**"],
+      "items": { "type": "string" }
+    },
+    "outputDir": {
+      "type": "string",
+      "description": "Output directory for locale files (created automatically if absent)",
+      "default": "src/locales"
+    },
+    "outputFormat": {
+      "type": "string",
+      "enum": ["flat", "nested"],
+      "description": "JSON structure format. 'flat': { \"a.b\": \"v\" }  |  'nested': { \"a\": { \"b\": \"v\" } }. Only applies to i18next preset.",
+      "default": "nested"
+    },
+    "preset": {
+      "type": "string",
+      "enum": ["i18next", "next-intl"],
+      "description": "i18n runtime preset that determines the output format and conventions",
+      "default": "i18next"
+    },
+    "provider": {
+      "type": "object",
+      "description": "Translation provider configuration. API keys are read from environment variables, not stored here.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": ["anthropic", "openai", "deepl", "libre-translate", "backend", "none"],
+          "description": "Translation provider to use"
+        },
+        "model": {
+          "type": "string",
+          "description": "Model identifier (anthropic and openai providers). Defaults: anthropic → claude-haiku-4-5-20251001, openai → gpt-4o-mini"
+        },
+        "baseUrl": {
+          "type": "string",
+          "description": "Base URL for OpenAI-compatible APIs (DeepSeek, Groq, Qwen, Ollama, etc.)"
+        },
+        "apiUrl": {
+          "type": "string",
+          "description": "Endpoint URL for libre-translate. Default: https://libretranslate.com/translate"
+        },
+        "url": {
+          "type": "string",
+          "description": "URL of your backend translation endpoint (required when name is 'backend')"
+        },
+        "secret": {
+          "type": "string",
+          "description": "Shared secret sent as x-i18n-secret header to your backend endpoint"
+        }
+      },
+      "required": ["name"],
+      "if": { "properties": { "name": { "const": "backend" } }, "required": ["name"] },
+      "then": { "required": ["url"] }
+    },
+    "transform": {
+      "type": "object",
+      "description": "Transform configuration for replacing tt() calls with t() after generation",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "If true, every 'generate' run also transforms tt() → t()",
+          "default": false
+        },
+        "importSource": {
+          "type": "string",
+          "description": "Module from which the t() function is imported after transform",
+          "default": "i18next"
+        },
+        "functionName": {
+          "type": "string",
+          "description": "Name of the target translation function (almost always 't')",
+          "default": "t"
+        }
+      }
+    }
+  },
+  "required": ["sourceLocale"]
+}

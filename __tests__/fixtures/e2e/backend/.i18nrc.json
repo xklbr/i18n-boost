@@ -1,0 +1,11 @@
+{
+  "type": "backend",
+  "sourceLocale": "en-US",
+  "targetLocales": [],
+  "include": ["src/**/*.ts"],
+  "exclude": ["**/*.test.ts"],
+  "outputDir": "src/locales",
+  "preset": "i18next",
+  "provider": { "name": "none" },
+  "transform": { "enabled": false, "importSource": "i18next", "functionName": "tt" }
+}

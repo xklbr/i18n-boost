@@ -1,0 +1,11 @@
+{
+  "type": "frontend",
+  "sourceLocale": "en-US",
+  "targetLocales": ["es-ES"],
+  "include": ["src/**/*.tsx"],
+  "exclude": ["**/*.test.tsx"],
+  "outputDir": "src/locales",
+  "preset": "i18next",
+  "provider": { "name": "backend", "url": "http://localhost:0/translate", "secret": "test-secret" },
+  "transform": { "enabled": false, "importSource": "i18next", "functionName": "t" }
+}

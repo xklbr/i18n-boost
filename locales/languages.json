@@ -1,0 +1,72 @@
+[
+  {
+    "code": "en-US",
+    "native_name": "English (US)",
+    "english_name": "English (US)"
+  },
+  {
+    "code": "en-GB",
+    "native_name": "English (UK)",
+    "english_name": "English (UK)"
+  },
+  {
+    "code": "es-419",
+    "native_name": "Español (Latinoamérica)",
+    "english_name": "Spanish (Latin America)"
+  },
+  {
+    "code": "es-ES",
+    "native_name": "Español (España)",
+    "english_name": "Spanish (Spain)"
+  },
+  {
+    "code": "pt-BR",
+    "native_name": "Português (Brasil)",
+    "english_name": "Portuguese (Brazil)"
+  },
+  { "code": "fr-FR", "native_name": "Français", "english_name": "French" },
+  {
+    "code": "fr-CA",
+    "native_name": "Français (Canada)",
+    "english_name": "French (Canada)"
+  },
+  { "code": "de-DE", "native_name": "Deutsch", "english_name": "German" },
+  { "code": "it-IT", "native_name": "Italiano", "english_name": "Italian" },
+  { "code": "nl-NL", "native_name": "Nederlands", "english_name": "Dutch" },
+  {
+    "code": "zh-CN",
+    "native_name": "简体中文",
+    "english_name": "Chinese (Simplified)"
+  },
+  {
+    "code": "zh-TW",
+    "native_name": "繁體中文",
+    "english_name": "Chinese (Traditional)"
+  },
+  { "code": "ja-JP", "native_name": "日本語", "english_name": "Japanese" },
+  { "code": "ko-KR", "native_name": "한국어", "english_name": "Korean" },
+  { "code": "ar-SA", "native_name": "العربية", "english_name": "Arabic" },
+  { "code": "hi-IN", "native_name": "हिन्दी", "english_name": "Hindi" },
+  { "code": "ru-RU", "native_name": "Русский", "english_name": "Russian" },
+  { "code": "tr-TR", "native_name": "Türkçe", "english_name": "Turkish" },
+  {
+    "code": "id-ID",
+    "native_name": "Bahasa Indonesia",
+    "english_name": "Indonesian"
+  },
+  {
+    "code": "vi-VN",
+    "native_name": "Tiếng Việt",
+    "english_name": "Vietnamese"
+  },
+  { "code": "pl-PL", "native_name": "Polski", "english_name": "Polish" },
+  { "code": "sv-SE", "native_name": "Svenska", "english_name": "Swedish" },
+  { "code": "no-NO", "native_name": "Norsk", "english_name": "Norwegian" },
+  { "code": "da-DK", "native_name": "Dansk", "english_name": "Danish" },
+  { "code": "fi-FI", "native_name": "Suomi", "english_name": "Finnish" },
+  { "code": "th-TH", "native_name": "ไทย", "english_name": "Thai" },
+  { "code": "he-IL", "native_name": "עברית", "english_name": "Hebrew" },
+  { "code": "uk-UA", "native_name": "Українська", "english_name": "Ukrainian" },
+  { "code": "cs-CZ", "native_name": "Čeština", "english_name": "Czech" },
+  { "code": "el-GR", "native_name": "Ελληνικά", "english_name": "Greek" }
+]
